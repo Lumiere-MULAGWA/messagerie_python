@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Créer un groupe{% endblock %}
+{% block content %}
+<h2>Créer un groupe</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label>Nom du groupe</label>
+        <input name="name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Membres</label>
+        {% for u in users %}
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="members" value="{{ u.uid }}">
+                <label class="form-check-label">{{ u.display_name }}</label>
+            </div>
+        {% endfor %}
+    </div>
+    <button class="btn btn-success">Créer</button>
+</form>
+{% endblock %}

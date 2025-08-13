@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Contacts{% endblock %}
+{% block content %}
+<h2>Contacts</h2>
+<ul>
+{% for u in users %}
+    <li>
+        {{ u.display_name }} ({{ u.email }})
+        <a class="btn btn-sm btn-primary" href="{{ url_for('chat', uid=u.uid) }}">Chat</a>
+    </li>
+{% else %}
+    <li>Aucun contact trouvé</li>
+{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Statuts{% endblock %}
+{% block content %}
+<h2>Statuts</h2>
+<ul>
+{% for s in statuses %}
+    <li>
+        <strong>{{ s.user_uid }}</strong>
+        <img src="{{ url_for('uploaded_file', filename=s.image_path) }}" height="100">
+        (expire le {{ s.expire_at }})
+    </li>
+{% else %}
+    <li>Aucun statut actif</li>
+{% endfor %}
+</ul>
+<a class="btn btn-success" href="{{ url_for('status_upload') }}">Poster un statut</a>
+{% endblock %}

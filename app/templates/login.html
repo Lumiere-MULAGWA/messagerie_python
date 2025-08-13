@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Connexion{% endblock %}
+{% block content %}
+<h2 class="mb-4">{{ 'Inscription' if register else 'Connexion' }}</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label>Email</label>
+        <input name="email" class="form-control" type="email" required>
+    </div>
+    <div class="mb-3">
+        <label>Mot de passe</label>
+        <input name="password" class="form-control" type="password" required>
+    </div>
+    {% if register %}
+    <div class="mb-3">
+        <label>Nom affiché</label>
+        <input name="display_name" class="form-control">
+    </div>
+    {% endif %}
+    <button class="btn btn-primary">{{ 'S\'inscrire' if register else 'Se connecter' }}</button>
+</form>
+<a href="{{ url_for('login') if register else url_for('register') }}">
+    {{ 'Déjà un compte ? Connectez-vous' if register else 'Pas encore inscrit ? Créez un compte' }}
+</a>
+{% endblock %}
