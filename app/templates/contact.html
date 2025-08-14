@@ -1,15 +1,28 @@
 {% extends "base.html" %}
 {% block title %}Contacts{% endblock %}
 {% block content %}
-<h2>Contacts</h2>
-<ul>
-{% for u in users %}
-    <li>
-        {{ u.display_name }} ({{ u.email }})
-        <a class="btn btn-sm btn-primary" href="{{ url_for('chat', uid=u.uid) }}">Chat</a>
+<h3>Mes Contacts</h3>
+
+{% if contacts %}
+<ul class="list-group">
+    {% for contact in contacts %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+            {{ contact.display_name or contact.email }}
+            {% if contact.online %}
+            <span class="badge bg-success ms-2">En ligne</span>
+            {% else %}
+            <span class="badge bg-secondary ms-2">Hors ligne</span>
+            {% endif %}
+        </div>
+        <!-- Lien pour démarrer la discussion -->
+        <a href="{{ url_for('chat.chat_with', uid=contact.uid) }}" class="btn btn-sm btn-primary">
+            Discuter
+        </a>
     </li>
-{% else %}
-    <li>Aucun contact trouvé</li>
-{% endfor %}
+    {% endfor %}
 </ul>
+{% else %}
+<div class="alert alert-info">Vous n'avez aucun contact pour le moment.</div>
+{% endif %}
 {% endblock %}

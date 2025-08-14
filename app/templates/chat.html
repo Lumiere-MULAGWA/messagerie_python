@@ -1,16 +1,29 @@
 {% extends "base.html" %}
-{% block title %}Chat avec {{ peer.display_name }}{% endblock %}
+
 {% block content %}
-<h2>Chat avec {{ peer.display_name }}</h2>
-<div class="border p-3 mb-3" style="height:300px; overflow-y:auto;">
-    {% for m in msgs %}
-        <div><strong>{{ 'Moi' if m.sender_uid == current_user.id else peer.display_name }}:</strong> {{ m.content }}</div>
-    {% else %}
-        <div>Aucun message</div>
-    {% endfor %}
+<div class="container">
+    <h4>Discussion avec {{ contact.display_name }}</h4>
+    
+    <div class="message-container">
+        {% for msg in messages %}
+        <div class="message {% if msg.sender_id == current_user_id %}sent{% else %}received{% endif %}">
+            {{ msg.content }} 
+            <br>
+            <span class="timestamp">{{ msg.timestamp.strftime('%H:%M') }}</span>
+            <br>
+         
+            {% if msg.read %}
+            <span class="badge bg-success">Lu</span>
+            {% else %}
+            <span class="badge bg-secondary">Non lu</span>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    
+    <form method="POST" class="message-form">
+        <input type="text" name="content" required>
+        <button type="submit">Envoyer</button>
+    </form>
 </div>
-<form method="POST">
-    <input name="content" class="form-control mb-2" placeholder="Votre message">
-    <button class="btn btn-primary">Envoyer</button>
-</form>
 {% endblock %}

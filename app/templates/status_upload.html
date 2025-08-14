@@ -1,9 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Nouveau statut{% endblock %}
+{% block title %}Publier un Statut{% endblock %}
 {% block content %}
-<h2>Poster un statut</h2>
-<form method="POST" enctype="multipart/form-data">
-    <input type="file" name="photo" accept="image/*" class="form-control mb-3" required>
-    <button class="btn btn-primary">Envoyer</button>
-</form>
+<div class="container mt-4">
+    <h3>Publier un Statut</h3>
+    <form method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="photo" class="form-label">Image (JPG, PNG, GIF)</label>
+            <input type="file" class="form-control" id="photo" name="photo" accept="image/*" required>
+            <div class="form-text">Taille maximale: 5MB</div>
+        </div>
+      
+        <button type="submit" class="btn btn-primary">Publier</button>
+    </form>
+</div>
 {% endblock %}

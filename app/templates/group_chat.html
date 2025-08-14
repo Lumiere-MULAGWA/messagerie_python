@@ -1,16 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Groupe {{ group.name }}{% endblock %}
+{% block title %}Chat de Groupe{% endblock %}
 {% block content %}
-<h2>{{ group.name }}</h2>
+<h3>Groupe : {{ group.name }}</h3>
 <div class="border p-3 mb-3" style="height:300px; overflow-y:auto;">
-    {% for m in msgs %}
-        <div><strong>{{ m.sender_uid }}:</strong> {{ m.content }}</div>
-    {% else %}
-        <div>Aucun message</div>
+    {% for message in messages %}
+        <p><strong>{{ message.sender.username }}:</strong> {{ message.content }}</p>
     {% endfor %}
 </div>
 <form method="POST">
-    <input name="content" class="form-control mb-2" placeholder="Votre message">
-    <button class="btn btn-primary">Envoyer</button>
+    <div class="input-group">
+        <input type="text" name="message" class="form-control" placeholder="Votre message...">
+        <button class="btn btn-primary">Envoyer</button>
+    </div>
 </form>
 {% endblock %}

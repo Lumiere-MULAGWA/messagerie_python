@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Inscription{% endblock %}
+{% block content %}
+<h3>Inscription</h3>
+<form method="POST">
+    <div class="mb-3">
+        <label>Nom d'utilisateur</label>
+        <input type="text" name="name" class="form-control">
+    </div>
+     <div class="mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label>Mot de passe</label>
+        <input type="password" name="password" class="form-control">
+    </div>
+    <button class="btn btn-success">S'inscrire</button>
+</form>
+{% endblock %}

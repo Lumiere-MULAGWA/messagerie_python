@@ -1,17 +1,58 @@
 {% extends "base.html" %}
-{% block title %}Statuts{% endblock %}
 {% block content %}
-<h2>Statuts</h2>
-<ul>
-{% for s in statuses %}
-    <li>
-        <strong>{{ s.user_uid }}</strong>
-        <img src="{{ url_for('uploaded_file', filename=s.image_path) }}" height="100">
-        (expire le {{ s.expire_at }})
-    </li>
-{% else %}
-    <li>Aucun statut actif</li>
-{% endfor %}
-</ul>
-<a class="btn btn-success" href="{{ url_for('status_upload') }}">Poster un statut</a>
+<div class="container">
+    <h2 class="text-center mb-4">Statuts récents</h2>
+    
+    <div class="row">
+        {% for status in statuses %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card status-card">
+                <div class="card-header bg-white border-0">
+                    <div class="d-flex align-items-center">
+                        
+                        <div>
+                            <h6 class="mb-0"> Status de {{name}}</h6>
+                            <small class="text-muted"> expire a {{ status.expire_at }}</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-body p-0">
+                    <img src="{{ url_for('status.uploaded_file', filename=status.image_path) }}" 
+                         class="img-fluid w-100 status-image"
+                         alt="Statut de {{ status.user_uid.display_name }}"
+                         style="max-height: fit-content; object-fit: cover;">
+                </div>
+                
+                
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .status-card {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+        border: none;
+    }
+    
+    .status-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .status-image {
+        border-radius: 0;
+        display: block;
+        height: auto;
+        max-width: 100%;
+    }
+    
+    .card-footer {
+        border-top: 1px solid #f0f0f0;
+    }
+</style>
 {% endblock %}
