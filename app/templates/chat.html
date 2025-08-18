@@ -1,29 +1,177 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container">
-    <h4>Discussion avec {{ contact.display_name }}</h4>
+<div class="chat-container">
+    <!-- En-tête de la conversation -->
+    <div class="chat-header bg-primary text-white p-3 rounded-top">
+        <div class="d-flex align-items-center">
+            <div class="avatar me-3">
+                {{ contact.display_name[0]|upper }}
+            </div>
+            <div>
+                <h5 class="mb-0">{{ contact.display_name }}</h5>
+                <small class="status-indicator">
+                    {% if contact.is_online %}
+                    <span class="online-dot"></span> En ligne
+                    {% else %}
+                    <span class="offline-dot"></span> Hors ligne
+                    {% endif %}
+                </small>
+            </div>
+        </div>
+    </div>
     
-    <div class="message-container">
+    <!-- Zone des messages -->
+    <div class="message-container" id="messageContainer">
         {% for msg in messages %}
-        <div class="message {% if msg.sender_id == current_user_id %}sent{% else %}received{% endif %}">
-            {{ msg.content }} 
-            <br>
-            <span class="timestamp">{{ msg.timestamp.strftime('%H:%M') }}</span>
-            <br>
-         
-            {% if msg.read %}
-            <span class="badge bg-success">Lu</span>
-            {% else %}
-            <span class="badge bg-secondary">Non lu</span>
-            {% endif %}
+        <div class="message-bubble {% if msg.sender_id == current_user_id %}sent{% else %}received{% endif %}">
+            <div class="message-content">
+                {{ msg.content }}
+            </div>
+            <div class="message-meta d-flex justify-content-between align-items-center mt-1">
+                <small class="timestamp text-muted">{{ msg.timestamp.strftime('%H:%M') }}</small>
+                {% if msg.sender_id == current_user_id %}
+                <span class="read-status">
+                    {% if msg.read %}
+                    <i class="fas fa-check-double text-info"></i>
+                    {% else %}
+                    <i class="fas fa-check text-muted"></i>
+                    {% endif %}
+                </span>
+                {% endif %}
+            </div>
         </div>
         {% endfor %}
     </div>
     
-    <form method="POST" class="message-form">
-        <input type="text" name="content" required>
-        <button type="submit">Envoyer</button>
+    <!-- Formulaire d'envoi -->
+    <form method="POST" class="message-form p-3 bg-light rounded-bottom">
+        <div class="input-group">
+            <input type="text" name="content" class="form-control" placeholder="Écrivez votre message..." required>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
     </form>
 </div>
+
+<!-- Script pour le rafraîchissement automatique -->
+<script>
+    // Rafraîchissement toutes les 10 secondes
+    setInterval(function() {
+        fetch(window.location.href)
+            .then(response => response.text())
+            .then(html => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const newMessages = doc.getElementById('messageContainer').innerHTML;
+                document.getElementById('messageContainer').innerHTML = newMessages;
+                scrollToBottom();
+            })
+            .catch(error => console.log('Erreur de rafraîchissement:', error));
+    }, 10000); // 10 secondes
+
+    // Fonction pour faire défiler vers le bas
+    function scrollToBottom() {
+        const container = document.getElementById('messageContainer');
+        container.scrollTop = container.scrollHeight;
+    }
+    
+    // Scroll initial
+    window.onload = scrollToBottom;
+</script>
+
+<style>
+    .chat-container {
+        max-width: 800px;
+        margin: 20px auto;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        height: 80vh;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .chat-header {
+        border-radius: 10px 10px 0 0;
+    }
+    
+    .avatar {
+        width: 40px;
+        height: 40px;
+        background-color: #6c757d;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+    
+    .online-dot, .offline-dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 5px;
+    }
+    
+    .online-dot {
+        background-color: #28a745;
+    }
+    
+    .offline-dot {
+        background-color: #6c757d;
+    }
+    
+    .message-container {
+        flex-grow: 1;
+        overflow-y: auto;
+        padding: 15px;
+        background-color: #f8f9fa;
+    }
+    
+    .message-bubble {
+        max-width: 70%;
+        padding: 10px 15px;
+        margin-bottom: 15px;
+        border-radius: 18px;
+        position: relative;
+        word-wrap: break-word;
+    }
+    
+    .received {
+        background: white;
+        align-self: flex-start;
+        border: 1px solid #e5e5ea;
+    }
+    
+    .sent {
+        background: #007bff;
+        color: white;
+        align-self: flex-end;
+    }
+    
+    .sent .text-muted {
+        color: rgba(255,255,255,0.7) !important;
+    }
+    
+    .message-form {
+        border-top: 1px solid #dee2e6;
+    }
+    
+    .read-status {
+        margin-left: 8px;
+    }
+    
+    /* Animation pour les nouveaux messages */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .message-bubble {
+        animation: fadeIn 0.3s ease-out;
+    }
+</style>
 {% endblock %}

@@ -7,12 +7,17 @@ from .config import Config
 from .extensions import db, login_manager
 from app.extensions import db, login_manager
 from flask_login import LoginManager , UserMixin
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 class User(UserMixin):
-    def __init__(self, uid, email):
+    def __init__(self, uid, email, is_online=True, display_name=None):
         self.id = uid
         self.email = email
+        self.is_online = is_online
+        self.display_name = display_name or email.split('@')[0] 
+    
+    def __repr__(self):
+        return f"User(id={self.id}, email={self.email}, is_online={self.is_online}), display_name={self.display_name})"
 
 
 def create_app():
@@ -64,6 +69,30 @@ def create_app():
     app.register_blueprint(status_bp)
     app.register_blueprint(main_bp, url_prefix='/')
 
+    @app.template_filter('timesince')
+    def timesince_filter(dt):
+        if not dt:
+            return "Jamais connecté"
+            
+        now = datetime.utcnow()
+        diff = now - dt
+        
+        if diff < timedelta(minutes=1):
+            return "À l'instant"
+        elif diff < timedelta(hours=1):
+            minutes = diff.seconds // 60
+            return f"Il y a {minutes} minute{'s' if minutes > 1 else ''}"
+        elif diff < timedelta(days=1):
+            hours = diff.seconds // 3600
+            return f"Il y a {hours} heure{'s' if hours > 1 else ''}"
+        elif diff < timedelta(days=30):
+            days = diff.days
+            return f"Il y a {days} jour{'s' if days > 1 else ''}"
+        elif diff < timedelta(days=365):
+            months = diff.days // 30
+            return f"Il y a {months} mois"
+        else:
+            return dt.strftime('le %d/%m/%Y')
    
     @app.route("/")
     def index():

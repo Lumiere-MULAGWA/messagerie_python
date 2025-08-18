@@ -98,7 +98,7 @@ def list():
         db.session.delete(e)
     db.session.commit()
 
-    # fecht name user in statuses a partir de firebase
+  
     fs = firestore.client()
     users = fs.collection("users").stream()
     user_dict = {user.id: user.to_dict().get("display_name", user.id) for user in users}
